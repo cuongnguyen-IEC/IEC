@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tờ trình – Chứng nhận tham dự Before You Build × ĐH Hoa Sen</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root{
+    --bg:#FAFAFA; --white:#FFFFFF; --navy:#031E4D; --iec:#0078C8; --bright:#08A0E0; --deep:#006098;
+    --coral:#FE6B62; --card:#E8F3FB; --line:#E3ECF5; --line2:#64798E; --gray:#5B6B7A;
+    --l2:#08A3E4; --l3:#03629D; --l4:#034A6D;
+  }
+  @page{ size:210mm 297mm; margin:0; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ width:210mm; height:297mm; }
+  body{ font-family:'Be Vietnam Pro',sans-serif; color:var(--navy); background:var(--bg); font-size:8pt; line-height:1.36;
+        -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .page{ position:relative; width:210mm; height:297mm; overflow:hidden; background:var(--bg);
+         padding:8mm 11mm 0 11mm; display:flex; flex-direction:column; }
+  .page > *{ flex-shrink:0; }
+  b, strong{ font-weight:600; }
+
+  /* góc vát lấy từ chữ E của logo IEC */
+  .tr1{ position:absolute; top:0; right:0; width:62mm; height:4.4mm; background:var(--l2);
+        clip-path:polygon(4.4mm 0,100% 0,100% 100%,0 100%); }
+  .tr2{ position:absolute; top:4.4mm; right:0; width:57.6mm; height:1.2mm; background:var(--l3);
+        clip-path:polygon(0 0,100% 0,100% 100%,1.1mm 100%); }
+
+  /* header */
+  .head{ display:flex; align-items:flex-end; justify-content:space-between; margin-top:1mm; }
+  .logos{ display:flex; align-items:center; gap:3.5mm; }
+  .logos .isted{ height:12mm; }
+  .logos .iec{ height:10mm; }
+  .vsep{ width:0.3mm; height:8mm; background:var(--line); }
+  .doc{ text-align:right; }
+  .pill{ display:inline-block; background:var(--coral); color:var(--navy); font-weight:700; font-size:6.8pt;
+         letter-spacing:0.1em; padding:0.9mm 2.6mm; border-radius:8mm; }
+  .docmeta{ font-size:7.2pt; color:var(--gray); margin-top:1.1mm; line-height:1.45; }
+  .docmeta b{ color:var(--navy); font-weight:600; }
+
+  /* hero */
+  .hero{ margin-top:2.6mm; background:var(--navy); border-radius:2.5mm; padding:3.4mm 6mm 3.6mm; position:relative; overflow:hidden; }
+  .hero:after{ content:""; position:absolute; right:-8mm; top:-12mm; width:34mm; height:34mm; border:5mm solid rgba(8,160,224,0.12); border-radius:50%; }
+  .kicker{ color:var(--bright); font-weight:700; font-size:7.4pt; letter-spacing:0.14em; }
+  .hero h1{ color:#FFFFFF; font-size:15pt; line-height:1.2; font-weight:800; margin-top:1mm; max-width:150mm; }
+  .hero p{ color:#DCE8F4; font-size:8.2pt; margin-top:1.3mm; line-height:1.45; max-width:165mm; }
+
+  /* sections */
+  .sec{ margin-top:2.7mm; }
+  .h{ display:flex; align-items:center; gap:1.8mm; margin-bottom:1.4mm; }
+  .h .n{ width:4.6mm; height:4.6mm; border-radius:1mm; background:var(--iec); color:#FFFFFF; font-weight:800; font-size:7.4pt;
+         display:flex; align-items:center; justify-content:center; flex:none; }
+  .h .t{ font-weight:800; font-size:9.6pt; color:var(--navy); }
+  .h .s{ font-size:7.2pt; color:var(--gray); margin-left:1mm; }
+  ul{ list-style:none; }
+  li{ position:relative; padding-left:3.3mm; margin-top:0.8mm; }
+  li:first-child{ margin-top:0; }
+  li:before{ content:""; position:absolute; left:0.4mm; top:1.5mm; width:1.3mm; height:1.3mm; background:var(--bright); border-radius:0.3mm; transform:rotate(45deg); }
+  .box{ background:var(--white); border:0.3mm solid var(--line); border-radius:2mm; padding:2mm 3mm; }
+
+  .two{ display:grid; grid-template-columns:1fr 57mm; gap:3.5mm; align-items:start; }
+  table.spec{ width:100%; border-collapse:separate; border-spacing:0; background:var(--white); border:0.3mm solid var(--line); border-radius:2mm; overflow:hidden; }
+  .spec td{ padding:1.15mm 2.4mm; vertical-align:top; border-top:0.3mm solid var(--line); font-size:7.8pt; line-height:1.4; }
+  .spec tr:first-child td{ border-top:none; }
+  .spec td.k{ width:25.5mm; white-space:nowrap; background:var(--card); font-weight:700; color:var(--deep); font-size:7.4pt; }
+  .code{ font-weight:700; color:var(--navy); letter-spacing:0.02em; white-space:nowrap; }
+
+  .thumb{ background:var(--white); border:0.3mm solid var(--line); border-radius:2mm; padding:1.8mm; }
+  .thumb img{ width:100%; display:block; border:0.3mm solid var(--line); }
+  .cap{ font-size:6.6pt; color:var(--gray); margin-top:1mm; text-align:center; }
+  .facts{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5mm; margin-top:2mm; }
+  .fact{ background:var(--deep); color:#FFFFFF; border-radius:1.4mm; padding:1.4mm 1.6mm; text-align:center; }
+  .fact .k{ display:block; font-weight:800; font-size:9pt; line-height:1.2; }
+  .fact .v{ display:block; font-size:6.2pt; line-height:1.3; margin-top:0.3mm; }
+
+  .scale{ display:grid; grid-template-columns:repeat(4,1fr); gap:2.2mm; }
+  .scale .it{ background:var(--white); border:0.3mm solid var(--line); border-radius:1.6mm; padding:1.6mm 2.4mm 1.8mm; font-size:7.6pt; line-height:1.38; }
+  .scale .it b{ display:block; color:var(--deep); font-weight:700; font-size:7.6pt; margin-bottom:0.3mm; }
+  .schools{ display:flex; gap:1.2mm; margin-left:auto; }
+  .schools span{ font-size:6.6pt; font-weight:700; color:var(--deep); background:var(--card); border:0.3mm solid var(--line); border-radius:1mm; padding:0.2mm 1.5mm; }
+  .schools span.on{ background:var(--deep); color:#FFFFFF; border-color:var(--deep); }
+
+  .ben{ display:grid; grid-template-columns:repeat(3,1fr); gap:2.2mm; }
+  .card{ background:var(--white); border:0.3mm solid var(--line); border-top:0.9mm solid var(--iec); border-radius:1.6mm; padding:1.6mm 2.5mm 1.9mm; }
+  .card .ct{ font-weight:800; font-size:8.2pt; color:var(--navy); margin-bottom:0.6mm; }
+  .card li{ font-size:7.6pt; }
+
+  .last{ display:grid; grid-template-columns:1.1fr 1fr; gap:3.5mm; align-items:start; }
+  .decide{ background:var(--card); border:0.3mm solid #C9DFF0; border-radius:2mm; padding:2mm 3mm 2.2mm; }
+  .decide ol{ list-style:none; counter-reset:d; }
+  .decide li{ padding-left:5.4mm; margin-top:1mm; counter-increment:d; font-size:7.8pt; }
+  .decide li:first-child{ margin-top:0; }
+  .decide li:before{ content:counter(d); transform:none; width:3.7mm; height:3.7mm; top:0.3mm; left:0; border-radius:50%;
+                     background:var(--navy); color:#FFFFFF; font-size:6.2pt; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .opt{ color:var(--deep); font-weight:600; }
+
+  .steps{ background:var(--white); border:0.3mm solid var(--line); border-radius:2mm; padding:0.8mm 3mm 1.2mm; }
+  .step{ display:grid; grid-template-columns:15mm 1fr; gap:2mm; padding:1mm 0; border-top:0.3mm dashed var(--line); font-size:7.6pt; line-height:1.36; }
+  .step:first-child{ border-top:none; }
+  .step .w{ font-weight:800; color:var(--deep); font-size:7.4pt; }
+
+  .open{ margin-top:2.6mm; font-size:7.1pt; color:var(--gray); border-left:1mm solid var(--coral); padding:0.5mm 0 0.5mm 2.4mm; line-height:1.45; }
+  .open b{ color:var(--navy); font-weight:700; }
+
+  .foot{ margin:auto -11mm 0; background:var(--navy); color:#FFFFFF; padding:2.4mm 11mm; display:flex; justify-content:space-between; align-items:center; font-size:6.9pt; line-height:1.45; }
+  .foot .r{ text-align:right; }
+  .foot b{ font-weight:700; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="tr1"></div><div class="tr2"></div>
+
+  <div class="head">
+    <div class="logos">
+      <img class="isted" src="../assets/logo-ISTED.jpg" alt="Logo Viện ISTED">
+      <div class="vsep"></div>
+      <img class="iec" src="../assets/LOGO_IEC_NEN-SANG_DAY-DU.png" alt="Logo IEC">
+    </div>
+    <div class="doc">
+      <div class="pill">TỜ TRÌNH ĐỀ XUẤT · NỘI BỘ</div>
+      <div class="docmeta">
+        Kính trình: <b>Ban Lãnh đạo Viện ISTED; Ban Giám đốc Trung tâm IEC</b><br>
+        Người đề xuất: <b>Nguyễn Trần Cường</b> (IEC) &nbsp;·&nbsp; Số ……/TTr-IEC &nbsp;·&nbsp; TP.HCM, 12/12/2026
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="kicker">BEFORE YOU BUILD × TRƯỜNG ĐẠI HỌC HOA SEN</div>
+    <h1>Cấp Chứng nhận tham dự cho sinh viên, đồng cấp bởi Viện ISTED/IEC và Nhà trường</h1>
+    <p>Thí điểm tại Khoa Kinh tế, Trường ĐH Hoa Sen; một mẫu, một quy trình để nhân rộng cho các trường đối tác sau này.</p>
+  </div>
+
+  <div class="sec">
+    <div class="h"><div class="n">1</div><div class="t">Bối cảnh</div></div>
+    <div class="box"><ul>
+      <li><b>Before You Build (BYB)</b> là talkshow định hướng tư duy khởi nghiệp cho sinh viên, gồm 3 tầng: <b>Choose the Game → Prove the Opportunity → Build to Compete</b>. Buổi đầu tại <b>Khoa Kinh tế, ĐH Hoa Sen</b>: 50 phút (Phương án B), ngày giờ theo lịch Nhà trường, trong khung Biên bản ghi nhớ HSU × ISTED (Điều 3).</li>
+      <li>IEC đã gửi đề xuất BYB cho <b>UMT</b> và <b>ĐH Văn Lang</b>. Cần một cách ghi nhận người tham dự dùng chung, thay vì mỗi trường một kiểu.</li>
+    </ul></div>
+  </div>
+
+  <div class="sec two">
+    <div>
+      <div class="h"><div class="n">2</div><div class="t">Đề xuất: Chứng nhận tham dự điện tử</div></div>
+      <table class="spec">
+        <tr><td class="k">Đơn vị cấp</td><td>Viện ISTED / IEC <b>đồng cấp</b> với Trường đối tác: 2 logo, 2 chữ ký. Logo Trường chỉ dùng khi có <b>chấp thuận bằng văn bản</b> (MOU, Điều 3.4).</td></tr>
+        <tr><td class="k">Điều kiện cấp</td><td>Check-in QR tại buổi <b>và</b> hoàn thành khảo sát cuối buổi. Khảo sát vẫn ẩn danh: xác nhận hoàn thành ở bước riêng.</td></tr>
+        <tr><td class="k">Hình thức</td><td>PDF gửi qua email <b>trong 7 ngày</b> sau buổi; không in giấy, miễn phí cho SV.</td></tr>
+        <tr><td class="k">Mã và tra cứu</td><td>Mã riêng <span class="code">BYB-[TRƯỜNG]-[BUỔI]-[STT]</span>, ví dụ <span class="code">BYB-HSU-01-0001</span>. QR mở trang tra cứu IEC, chỉ hiện họ tên, chương trình, ngày, đơn vị cấp.</td></tr>
+        <tr><td class="k">Dữ liệu cá nhân</td><td>Form đăng ký chỉ thu họ tên, MSSV, email, khoa/lớp; có điều khoản đồng ý theo <b>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</b>.</td></tr>
+        <tr><td class="k">Phạm vi</td><td>Chỉ xác nhận <b>tham dự</b>, không xác nhận năng lực hay kết quả học tập. Tính điểm rèn luyện, ngoại khoá do Nhà trường quyết định.</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="h"><div class="t" style="font-size:8.4pt">Mẫu chứng nhận (đính kèm)</div></div>
+      <div class="thumb">
+        <img src="../output/02_Mau_Chung_nhan_tham_du_BYB_HSU.png" alt="Mẫu chứng nhận">
+        <div class="cap">A4 ngang · bản mẫu, chưa có logo và chữ ký của Trường</div>
+      </div>
+      <div class="facts">
+        <div class="fact"><span class="k">50′</span><span class="v">Phương án B</span></div>
+        <div class="fact"><span class="k">≤ 7 ngày</span><span class="v">gửi PDF</span></div>
+        <div class="fact"><span class="k">QR</span><span class="v">tra cứu mã</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="h"><div class="n">3</div><div class="t">Nhân rộng cho các trường khác</div>
+      <div class="schools"><span class="on">HSU · thí điểm</span><span>UMT</span><span>VLU</span><span>trường khác…</span></div></div>
+    <div class="scale">
+      <div class="it"><b>Một mẫu, một quy trình</b>Chỉ thay logo, chữ ký và mã trường trên chứng nhận.</div>
+      <div class="it"><b>Đồng ý theo từng trường</b>Có văn bản chấp thuận đồng cấp, dùng logo trước khi cấp.</div>
+      <div class="it"><b>Một sổ đăng ký chung</b>Cùng điều kiện cấp; IEC quản lý dữ liệu và trang tra cứu.</div>
+      <div class="it"><b>Bước sau</b>Chứng nhận hoàn thành riêng cho khoá chuyên sâu, có đánh giá đầu ra.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="h"><div class="n">4</div><div class="t">Lợi ích</div></div>
+    <div class="ben">
+      <div class="card"><div class="ct">Sinh viên</div><ul>
+        <li>Minh chứng chính thức, xác minh bằng QR, dùng cho hồ sơ, CV.</li>
+        <li>Lý do để ở lại hết buổi, làm khảo sát.</li></ul></div>
+      <div class="card"><div class="ct">Nhà trường</div><ul>
+        <li>Danh sách tham dự, báo cáo khảo sát sau 2 tuần.</li>
+        <li>Cụ thể hoá MOU; căn cứ xét công nhận ngoại khoá.</li></ul></div>
+      <div class="card"><div class="ct">Viện ISTED / IEC</div><ul>
+        <li>Dữ liệu người tham dự có đồng ý, mời vào khoá sau.</li>
+        <li>Thương hiệu trên mỗi chứng nhận; chi phí thấp.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="sec last">
+    <div>
+      <div class="h"><div class="n">5</div><div class="t">Đề nghị Lãnh đạo quyết định</div></div>
+      <div class="decide"><ol>
+        <li>Phê duyệt chủ trương cấp Chứng nhận tham dự BYB đồng cấp, <b>thí điểm tại ĐH Hoa Sen</b>.</li>
+        <li>Người ký phía Viện: <span class="opt">Viện trưởng Lê Văn Tấn</span> hoặc <span class="opt">Giám đốc IEC Hoàng Đăng Khoa</span> theo uỷ quyền.</li>
+        <li>Xác thực bản điện tử: ảnh chữ ký + mã QR tra cứu (đề xuất); <b>có hay không</b> kèm hình con dấu.</li>
+        <li>Giao IEC gửi văn bản đề nghị ĐH Hoa Sen đồng cấp, cho dùng logo và cử người ký; dựng trang tra cứu trên website IEC.</li>
+      </ol></div>
+    </div>
+    <div>
+      <div class="h"><div class="n">6</div><div class="t">Lộ trình</div><div class="s">T = ngày diễn ra buổi</div></div>
+      <div class="steps">
+        <div class="step"><div class="w">Khi duyệt</div><div>Chốt chủ trương, người ký, hình thức xác thực.</div></div>
+        <div class="step"><div class="w">T – 4 tuần</div><div>Gửi Hoa Sen văn bản đề nghị kèm mẫu chứng nhận.</div></div>
+        <div class="step"><div class="w">T – 2 tuần</div><div>Mở form đăng ký có điều khoản dữ liệu; dựng trang tra cứu.</div></div>
+        <div class="step"><div class="w">T</div><div>Buổi BYB: check-in QR, khảo sát cuối buổi.</div></div>
+        <div class="step"><div class="w">T + 7 / 14</div><div>Gửi chứng nhận PDF (7 ngày); báo cáo khảo sát cho Trường (14 ngày).</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="open"><b>Cần xác nhận thêm:</b> tình trạng ký MOU HSU × ISTED · ngày tổ chức buổi · người ký phía Trường · Trường có công nhận ngoại khoá, điểm rèn luyện hay không · đường dẫn trang tra cứu.</div>
+
+  <div class="foot">
+    <div><b>Trung tâm Đổi mới Sáng tạo và Khởi nghiệp (IEC)</b>, Viện ISTED<br>224 Điện Biên Phủ, Phường Xuân Hòa, TP. Hồ Chí Minh · www.iec.com.vn</div>
+    <div class="r">Đầu mối: <b>Nguyễn Trần Cường</b><br>cuongn@iec.com.vn · 0876 166 024</div>
+  </div>
+</div>
+</body>
+</html>

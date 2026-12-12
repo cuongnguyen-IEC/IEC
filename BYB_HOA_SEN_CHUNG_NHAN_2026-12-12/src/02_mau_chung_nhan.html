@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Mẫu Chứng nhận tham dự – Before You Build × ĐH Hoa Sen (BẢN MẪU)</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root{
+    --bg:#FFFFFF; --navy:#031E4D; --iec:#0078C8; --bright:#08A0E0; --deep:#006098;
+    --coral:#FE6B62; --card:#E8F3FB; --line:#E3ECF5; --gray:#5B6B7A;
+    --l1:#CAF5FF; --l2:#08A3E4; --l3:#03629D; --l4:#034A6D;
+  }
+  @page{ size:297mm 210mm; margin:0; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ width:297mm; height:210mm; }
+  body{ font-family:'Be Vietnam Pro',sans-serif; color:var(--navy); background:var(--bg);
+        -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .page{ position:relative; width:297mm; height:210mm; overflow:hidden; background:var(--bg); }
+
+  /* khung + hoạ tiết góc lấy từ nét vát của chữ E trong logo IEC */
+  .frame{ position:absolute; inset:7mm; border:0.35mm solid var(--line); }
+  .tr1{ position:absolute; top:0; right:0; width:96mm; height:11mm; background:var(--l2);
+        clip-path:polygon(9mm 0,100% 0,100% 100%,0 100%); }
+  .tr2{ position:absolute; top:11mm; right:0; width:87mm; height:2.2mm; background:var(--l3);
+        clip-path:polygon(0 0,100% 0,100% 100%,1.8mm 100%); }
+  .bl1{ position:absolute; bottom:0; left:0; width:120mm; height:11mm; background:var(--l3);
+        clip-path:polygon(0 0,100% 0,calc(100% - 9mm) 100%,0 100%); }
+  .bl2{ position:absolute; bottom:11mm; left:0; width:111mm; height:2.2mm; background:var(--l2);
+        clip-path:polygon(0 0,calc(100% - 1.8mm) 0,100% 100%,0 100%); }
+  .lstripe{ position:absolute; top:0; bottom:13.2mm; left:0; width:3mm; background:var(--l4); }
+
+  .watermark{ position:absolute; left:50%; top:52%; transform:translate(-50%,-50%) rotate(-18deg);
+              font-size:118pt; font-weight:800; letter-spacing:0.08em; color:rgba(3,30,77,0.045);
+              white-space:nowrap; pointer-events:none; z-index:0; }
+
+  .content{ position:absolute; inset:15mm 22mm 21.5mm 22mm; display:flex; flex-direction:column; z-index:1; }
+
+  .top{ display:flex; align-items:center; justify-content:space-between; }
+  .logos{ display:flex; align-items:center; gap:5mm; }
+  .logos img.isted{ height:15mm; }
+  .logos img.iec{ height:13mm; }
+  .vsep{ width:0.3mm; height:11mm; background:var(--line); }
+  .slot{ width:38mm; height:14mm; border:0.35mm dashed #64798E; border-radius:1.5mm;
+         display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+         font-size:6.6pt; line-height:1.3; color:var(--gray); background:#FAFAFA; }
+  .slot b{ color:var(--navy); font-size:7pt; font-weight:700; }
+  .tag{ background:var(--coral); color:var(--navy); font-weight:700; font-size:7.5pt; letter-spacing:0.08em;
+        padding:1.4mm 3.2mm; border-radius:10mm; margin-top:4mm; align-self:flex-start; }
+
+  .center{ text-align:center; margin-top:9mm; }
+  .title{ font-size:31pt; font-weight:800; letter-spacing:0.05em; line-height:1.05; color:var(--navy); }
+  .subtitle{ font-size:9.5pt; font-weight:600; letter-spacing:0.38em; color:var(--deep); margin-top:2mm; }
+  .bar{ width:16mm; height:1mm; background:var(--coral); margin:5mm auto 5mm; border-radius:1mm; }
+  .issuer{ font-size:10pt; line-height:1.5; color:var(--gray); }
+  .issuer strong{ color:var(--navy); font-weight:600; }
+  .name{ font-size:31pt; font-weight:700; color:var(--iec); letter-spacing:0.02em; margin-top:4mm; line-height:1.15; }
+  .sid{ font-size:9.5pt; color:var(--gray); margin-top:1mm; }
+  .attended{ font-size:10.5pt; color:var(--navy); margin-top:6mm; }
+  .program{ margin-top:1.2mm; }
+  .program .p1{ font-size:21pt; font-weight:800; letter-spacing:0.06em; color:var(--navy); }
+  .program .p2{ font-size:12pt; font-weight:500; color:var(--deep); margin-left:2mm; }
+  .facts{ display:flex; justify-content:center; gap:3mm; margin-top:5mm; }
+  .fact{ background:var(--card); border:0.3mm solid var(--line); border-radius:1.5mm; padding:1.6mm 3.6mm;
+         font-size:8.8pt; color:var(--navy); }
+  .fact span{ color:var(--gray); }
+  .modules{ font-size:8.4pt; color:var(--gray); margin-top:2.6mm; }
+  .modules b{ color:var(--deep); font-weight:600; }
+
+  .bottom{ margin-top:auto; display:grid; grid-template-columns:74mm 1fr 1fr; grid-template-rows:auto auto; column-gap:10mm; align-items:end; }
+  .verify{ grid-row:1 / span 2; }
+  .verify{ display:flex; gap:3.5mm; align-items:flex-end; }
+  .verify img{ width:22mm; height:22mm; }
+  .verify .code{ font-size:7pt; white-space:nowrap; color:var(--gray); line-height:1.45; }
+  .verify .code b{ display:block; font-size:9.5pt; color:var(--navy); font-weight:700; letter-spacing:0.03em; }
+  .sigs-date{ grid-column:2 / span 2; text-align:center; font-size:8.6pt; color:var(--gray); font-style:italic; margin-bottom:1.5mm; }
+  .sig{ text-align:center; }
+  .sig .org{ font-size:7.8pt; font-weight:700; letter-spacing:0.06em; color:var(--navy); line-height:1.35; }
+  .sig .space{ height:14mm; display:flex; align-items:center; justify-content:center;
+               font-size:7pt; color:#9AA8B5; font-style:italic; }
+  .sig .rule{ width:52mm; height:0.3mm; background:#64798E; margin:0 auto 1.6mm; }
+  .sig .who{ font-size:9.5pt; font-weight:700; color:var(--navy); }
+  .sig .role{ font-size:8pt; color:var(--gray); margin-top:0.4mm; }
+
+  .footnote{ position:absolute; left:22mm; right:22mm; bottom:15.5mm; text-align:center;
+             font-size:6.8pt; color:var(--gray); z-index:1; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="frame"></div>
+  <div class="tr1"></div><div class="tr2"></div>
+  <div class="lstripe"></div>
+  <div class="bl1"></div><div class="bl2"></div>
+  <div class="watermark">BẢN MẪU</div>
+
+  <div class="content">
+    <div class="top">
+      <div class="logos">
+        <img class="isted" src="../assets/logo-ISTED.jpg" alt="Logo Viện ISTED">
+        <div class="vsep"></div>
+        <img class="iec" src="../assets/LOGO_IEC_NEN-SANG_DAY-DU.png" alt="Logo IEC">
+        <div class="vsep"></div>
+        <div class="slot"><b>Logo Trường ĐH Hoa Sen</b>chỉ đặt khi Nhà trường<br>đồng ý bằng văn bản</div>
+      </div>
+      <div class="tag">BẢN MẪU · CHỜ PHÊ DUYỆT</div>
+    </div>
+
+    <div class="center">
+      <div class="title">CHỨNG NHẬN THAM DỰ</div>
+      <div class="subtitle">CERTIFICATE OF ATTENDANCE</div>
+      <div class="bar"></div>
+      <div class="issuer"><strong>Viện Phát triển Khoa học Công nghệ và Giáo dục (ISTED) – Trung tâm Đổi mới Sáng tạo và Khởi nghiệp (IEC)</strong><br>và <strong>Trường Đại học Hoa Sen</strong> chứng nhận</div>
+      <div class="name">NGUYỄN VĂN A</div>
+      <div class="sid">Mã số sinh viên: [MSSV] &nbsp;·&nbsp; [Khoa / Lớp]</div>
+      <div class="attended">đã tham dự đầy đủ Talkshow định hướng tư duy khởi nghiệp</div>
+      <div class="program"><span class="p1">BEFORE YOU BUILD</span><span class="p2">– Hiểu đúng trước khi làm</span></div>
+      <div class="facts">
+        <div class="fact"><span>Thời lượng:</span> 50 phút</div>
+        <div class="fact"><span>Ngày tổ chức:</span> [dd/mm/yyyy]</div>
+        <div class="fact"><span>Địa điểm:</span> Trường Đại học Hoa Sen, TP. Hồ Chí Minh</div>
+      </div>
+      <div class="modules">Nội dung: <b>Choose the Game</b> &nbsp;·&nbsp; <b>Prove the Opportunity</b> &nbsp;·&nbsp; <b>Build to Compete</b></div>
+    </div>
+
+    <div class="bottom">
+      <div class="verify">
+        <img src="../assets/qr-mau-BYB-HSU-01-0001.svg" alt="QR tra cứu (mẫu)">
+        <div class="code">Mã chứng nhận
+          <b>BYB-HSU-01-0001</b>
+          Quét QR để tra cứu tính xác thực<br>trên trang của Trung tâm IEC<br><i>(QR mẫu, trang tra cứu chưa thiết lập)</i>
+        </div>
+      </div>
+      <div class="sigs-date">TP. Hồ Chí Minh, ngày … tháng … năm 20…</div>
+      <div class="sig">
+        <div class="org">ĐẠI DIỆN VIỆN ISTED<br>TRUNG TÂM IEC</div>
+        <div class="space">[chữ ký]</div>
+        <div class="rule"></div>
+        <div class="who">[Họ và tên]</div>
+        <div class="role">[Chức danh]</div>
+      </div>
+      <div class="sig">
+        <div class="org">ĐẠI DIỆN<br>TRƯỜNG ĐẠI HỌC HOA SEN</div>
+        <div class="space">[chữ ký]</div>
+        <div class="rule"></div>
+        <div class="who">[Họ và tên]</div>
+        <div class="role">[Chức danh]</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote">Chứng nhận tham dự xác nhận người có tên đã có mặt tại buổi và hoàn thành khảo sát cuối buổi; không xác nhận kết quả học tập hay năng lực chuyên môn.</div>
+</div>
+</body>
+</html>
